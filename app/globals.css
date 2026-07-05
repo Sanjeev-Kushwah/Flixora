@@ -43,9 +43,16 @@ body {
   color: var(--text-primary);
   font-family: 'Poppins', 'Inter', sans-serif;
   overflow-x: hidden;
-  cursor: auto;
+  cursor: none;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* Show default cursor on mobile */
+@media (hover: none) {
+  body {
+    cursor: auto;
+  }
 }
 
 /* ─────────────────────────────────────────────

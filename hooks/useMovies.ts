@@ -9,6 +9,7 @@ import {
   searchMovies,
   getMovieDetails,
   getSimilarMovies,
+  getMovieRecommendations,
   GENRE_IDS,
   MOCK_MOVIES,
   hasApiKey,
@@ -109,6 +110,19 @@ export function useSimilarMovies(id: number | null) {
       if (!id) return [];
       if (useMockFallback) return Promise.resolve(MOCK_MOVIES.slice(0, 6));
       return getSimilarMovies(id);
+    },
+    enabled: id !== null,
+    staleTime: 15 * 60 * 1000,
+  });
+}
+
+export function useRecommendedMovies(id: number | null) {
+  return useQuery({
+    queryKey: ["recommended", id],
+    queryFn: () => {
+      if (!id) return [];
+      if (useMockFallback) return Promise.resolve(MOCK_MOVIES.slice(0, 12));
+      return getMovieRecommendations(id);
     },
     enabled: id !== null,
     staleTime: 15 * 60 * 1000,

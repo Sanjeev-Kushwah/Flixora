@@ -4,8 +4,9 @@ import { useState, useCallback, useRef } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
-import HeroSection from "@/components/hero/HeroSection";
+import CinematicHero from "@/components/hero/CinematicHero";
 import MovieCarousel from "@/components/movies/MovieCarousel";
+import PremiumCarousel from "@/components/movies/PremiumCarousel";
 import MovieModal from "@/components/movies/MovieModal";
 import VideoPlayer from "@/components/player/VideoPlayer";
 import FeaturesSection from "@/components/sections/FeaturesSection";
@@ -22,6 +23,7 @@ import {
   useSciFiMovies,
   useRomanceMovies,
   useAnimeMovies,
+  useRecommendedMovies,
 } from "@/hooks/useMovies";
 import type { Movie } from "@/types/movie";
 import { Flame, Star, Sparkles, Sword, Ghost, Laugh, Rocket, Heart, Palette } from "lucide-react";
@@ -55,6 +57,9 @@ export default function Home() {
   const { data: anime, isLoading: animeLoading } = useAnimeMovies();
 
   const featuredMovie = trending?.[0];
+
+  // Fetch recommended movies based on featured movie
+  const { data: recommendedMovies = [], isLoading: recommendedLoading } = useRecommendedMovies(featuredMovie?.id || null);
 
   const handleMovieClick = useCallback((movie: Movie) => {
     setSelectedMovie(movie);
@@ -94,13 +99,37 @@ export default function Home() {
       {/* Navbar */}
       <Navbar onMovieClick={handleMovieClick} />
 
-      {/* Hero */}
-      <HeroSection
-        featuredMovie={featuredMovie}
-        onWatchClick={() => featuredMovie && handleWatch(featuredMovie)}
+      {/* Cinematic Hero */}
+      <CinematicHero
+        movies={trending || []}
+        isLoading={trendingLoading}
+        onWatchClick={handleWatch}
+        onMoreInfoClick={handleMovieClick}
         onBrowseClick={scrollToMovies}
-        onMovieClick={handleMovieClick}
       />
+
+      {/* ── Premium Recommended Carousel ── */}
+      <div className="relative bg-onyx-950">
+        <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ duration: 0.5 }}
+          >
+            <PremiumCarousel
+              title="✨ Recommended For You"
+              subtitle="Curated selection based on your interests"
+              movies={recommendedMovies.length > 0 ? recommendedMovies : (trending || [])}
+              isLoading={recommendedLoading}
+              onMovieClick={handleMovieClick}
+              autoSlideInterval={10000}
+              transitionDuration={700}
+              accentColor="gold"
+            />
+          </motion.div>
+        </div>
+      </div>
 
       {/* ── Movie Carousels ── */}
       <div ref={moviesRef} id="movies" className="relative bg-onyx-950">
