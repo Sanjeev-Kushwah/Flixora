@@ -111,6 +111,24 @@ export async function getMoviesByGenre(genreId: number, page = 1): Promise<TMDBR
     return { ...response, results: (response.results || []).map(normalizeMovie) };
 }
 
+export async function getMoviesByLanguage(language: string, page = 1): Promise<TMDBResponse<Movie>> {
+    const response = await requestTMDB<TMDBResponse<Movie>>("/discover/movie", {
+        with_original_language: language,
+        sort_by: "popularity.desc",
+        page,
+    });
+    return { ...response, results: (response.results || []).map(normalizeMovie) };
+}
+
+export async function getMoviesByCountry(countryCode: string, page = 1): Promise<TMDBResponse<Movie>> {
+    const response = await requestTMDB<TMDBResponse<Movie>>("/discover/movie", {
+        region: countryCode,
+        sort_by: "popularity.desc",
+        page,
+    });
+    return { ...response, results: (response.results || []).map(normalizeMovie) };
+}
+
 export async function getMovieDetails(id: number): Promise<Movie> {
     const response = await requestTMDB<Movie>(`/movie/${id}`, {
         append_to_response: "credits,videos,similar,recommendations",

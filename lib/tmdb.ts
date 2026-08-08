@@ -7,6 +7,8 @@ import {
   getPopularMovies,
   getUpcomingMovies,
   getMoviesByGenre as fetchMoviesByGenre,
+  getMoviesByLanguage as fetchMoviesByLanguage,
+  getMoviesByCountry as fetchMoviesByCountry,
   getMovieDetails as fetchMovieDetails,
   getSimilarMovies as fetchSimilarMovies,
   getMovieRecommendations as fetchMovieRecommendations,
@@ -55,6 +57,14 @@ export const getPopular = async (page = 1): Promise<TMDBResponse<Movie>> => {
 
 export const getMoviesByGenre = async (genreId: number, page = 1): Promise<TMDBResponse<Movie>> => {
   return fetchMoviesByGenre(genreId, page);
+};
+
+export const getMoviesByLanguage = async (language: string, page = 1): Promise<TMDBResponse<Movie>> => {
+  return fetchMoviesByLanguage(language, page);
+};
+
+export const getMoviesByCountry = async (countryCode: string, page = 1): Promise<TMDBResponse<Movie>> => {
+  return fetchMoviesByCountry(countryCode, page);
 };
 
 export const getMovieDetails = async (id: number): Promise<Movie> => {

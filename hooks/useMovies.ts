@@ -6,6 +6,8 @@ import {
   getNowPlaying,
   getTopRated,
   getMoviesByGenre,
+  getMoviesByLanguage,
+  getMoviesByCountry,
   searchMovies,
   getMovieDetails,
   getSimilarMovies,
@@ -86,6 +88,22 @@ export function useAnimeMovies() {
   return useQuery({
     queryKey: ["movies", "anime"],
     queryFn: () => (useMockFallback ? Promise.resolve({ results: MOCK_MOVIES, page: 1, total_pages: 1, total_results: MOCK_MOVIES.length }) : getMoviesByGenre(GENRE_IDS.anime)),
+    staleTime: 10 * 60 * 1000,
+  });
+}
+
+export function useBollywoodMovies() {
+  return useQuery({
+    queryKey: ["movies", "bollywood"],
+    queryFn: () => (useMockFallback ? Promise.resolve({ results: MOCK_MOVIES.slice(0, 6), page: 1, total_pages: 1, total_results: 6 }) : getMoviesByLanguage("hi")),
+    staleTime: 10 * 60 * 1000,
+  });
+}
+
+export function useIndianMovies() {
+  return useQuery({
+    queryKey: ["movies", "indian"],
+    queryFn: () => (useMockFallback ? Promise.resolve({ results: MOCK_MOVIES.slice(0, 8), page: 1, total_pages: 1, total_results: 8 }) : getMoviesByCountry("IN")),
     staleTime: 10 * 60 * 1000,
   });
 }

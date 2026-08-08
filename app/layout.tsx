@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { Providers } from "@/components/providers/Providers";
-import CustomCursor from "@/components/ui/CustomCursor";
 import ScrollProgress from "@/components/ui/ScrollProgress";
 
 export const metadata: Metadata = {
@@ -45,7 +44,6 @@ export default function RootLayout({
       </head>
       <body className="bg-onyx-950 font-poppins antialiased">
         <Providers>
-          <CustomCursor />
           <ScrollProgress />
           {children}
         </Providers>

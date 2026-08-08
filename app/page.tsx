@@ -23,6 +23,8 @@ import {
   useSciFiMovies,
   useRomanceMovies,
   useAnimeMovies,
+  useBollywoodMovies,
+  useIndianMovies,
   useRecommendedMovies,
 } from "@/hooks/useMovies";
 import type { Movie } from "@/types/movie";
@@ -55,6 +57,8 @@ export default function Home() {
   const { data: sciFi, isLoading: sciFiLoading } = useSciFiMovies();
   const { data: romance, isLoading: romanceLoading } = useRomanceMovies();
   const { data: anime, isLoading: animeLoading } = useAnimeMovies();
+  const { data: bollywood, isLoading: bollywoodLoading } = useBollywoodMovies();
+  const { data: indian, isLoading: indianLoading } = useIndianMovies();
 
   const featuredMovie = trending?.[0];
 
@@ -83,6 +87,8 @@ export default function Home() {
   };
 
   const carousels = [
+    { label: "🎬 Bollywood Hits", subtitle: "Hindi cinema favorites", movies: bollywood?.results || [], loading: bollywoodLoading, color: "crimson" as const },
+    { label: "🇮🇳 Indian Cinema", subtitle: "Homegrown blockbusters and classics", movies: indian?.results || [], loading: indianLoading, color: "gold" as const },
     { label: "🔥 Trending Now", subtitle: "What everyone's watching", movies: trending || [], loading: trendingLoading, color: "crimson" as const },
     { label: "✨ New Releases", subtitle: "Just added this week", movies: nowPlaying?.results || [], loading: nowPlayingLoading, color: "gold" as const },
     { label: "⭐ Top Rated", subtitle: "Critics' all-time favorites", movies: topRated?.results || [], loading: topRatedLoading, color: "gold" as const },
